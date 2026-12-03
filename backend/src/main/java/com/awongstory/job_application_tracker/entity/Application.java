@@ -41,8 +41,11 @@ public class Application {
     @Column(name = "YearsOfExperience")
     private Integer yearsOfExperience;
 
-    @Column(name = "PayRange")
-    private String payRange;
+    @Column(name = "minPay")
+    private Float minPay;
+
+    @Column(name = "maxPay")
+    private Float maxPay;
 
     @Column(name = "StatusId")
     private int statusId;
@@ -56,6 +59,10 @@ public class Application {
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
     @JoinColumn(name = "NoteId", nullable = true)
     private Note note;
+
+    @OneToOne(fetch = FetchType.EAGER, orphanRemoval = true)
+    @JoinColumn(name = "ResumeId", nullable = true)
+    private Resume resume;
 
     @CreationTimestamp
     @Column(name = "DateCreated", nullable = false, updatable = false)

@@ -2,13 +2,13 @@ package com.awongstory.job_application_tracker.converter;
 
 import com.awongstory.job_application_tracker.dto.ApplicationDto;
 import com.awongstory.job_application_tracker.dto.NoteDto;
+import com.awongstory.job_application_tracker.dto.ResumeDto;
 import com.awongstory.job_application_tracker.entity.Application;
 import com.awongstory.job_application_tracker.entity.Note;
-import lombok.extern.slf4j.Slf4j;
+import com.awongstory.job_application_tracker.entity.Resume;
 import org.springframework.stereotype.Service;
 
 @Service
-@Slf4j
 public class Converter {
 
     public ApplicationDto toDto(Application application) {
@@ -19,11 +19,13 @@ public class Converter {
         dto.setMethod(application.getMethod());
         dto.setJobTitle(application.getJobTitle());
         dto.setYearsOfExperience(application.getYearsOfExperience());
-        dto.setPayRange(application.getPayRange());
+        dto.setMinPay(application.getMinPay());
+        dto.setMaxPay(application.getMaxPay());
         dto.setStatusId(application.getStatusId());
         dto.setPostingLink(application.getPostingLink());
         dto.setLoginLink(application.getLoginLink());
         dto.setNote(application.getNote() != null ? toDto(application.getNote()) : null);
+        dto.setResume(application.getResume() != null ? toDto(application.getResume()) : null);
 
         return dto;
     }
@@ -36,11 +38,13 @@ public class Converter {
         application.setMethod(dto.getMethod());
         application.setJobTitle(dto.getJobTitle());
         application.setYearsOfExperience(dto.getYearsOfExperience());
-        application.setPayRange(dto.getPayRange());
+        application.setMinPay(dto.getMinPay());
+        application.setMaxPay(dto.getMaxPay());
         application.setStatusId(dto.getStatusId());
         application.setPostingLink(dto.getPostingLink());
         application.setLoginLink(dto.getLoginLink());
         application.setNote(dto.getNote() != null ? toEntity(dto.getNote()) : null);
+        application.setResume(dto.getResume() != null ? toEntity(dto.getResume()) : null);
 
         return application;
     }
@@ -57,6 +61,26 @@ public class Converter {
         NoteDto dto = new NoteDto();
         dto.setNoteId(note.getNoteId());
         dto.setNoteText(note.getNoteText());
+
+        return dto;
+    }
+
+    public Resume toEntity(ResumeDto dto) {
+        Resume resume = new Resume();
+        resume.setResumeId(dto.getResumeId());
+        resume.setLabel(dto.getLabel());
+        resume.setFileName(dto.getFileName());
+        resume.setStoredPath(dto.getStoredPath());
+
+        return resume;
+    }
+
+    public ResumeDto toDto(Resume resumeFile) {
+        ResumeDto dto = new ResumeDto();
+        dto.setResumeId(resumeFile.getResumeId());
+        dto.setLabel(resumeFile.getLabel());
+        dto.setFileName(resumeFile.getFileName());
+        dto.setStoredPath(resumeFile.getStoredPath());
 
         return dto;
     }
