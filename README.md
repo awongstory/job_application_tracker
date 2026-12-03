@@ -4,7 +4,7 @@
 
 This single page app was built to manage the job applications process, using a Spring Boot backend and Vite + React frontend.
 
-The UI has the following features:
+This app has the following features:
 - paginated dashboard of job applications (sorted by descending App IDs),
   - inline-edit applications' statuses
   - inline-edit for job title, min and max compensation 
