@@ -1,9 +1,19 @@
 # Job Application Tracker
 
+<img width="1919" height="1078" alt="Animation2" src="https://github.com/user-attachments/assets/d792a4a2-e5cb-4df7-9d41-209f756100e1" />
+
 This single page app was built to manage the job applications process, using a Spring Boot backend and Vite + React frontend.
 
-The UI has a paginated dashboard of job applications (sorted by descending App IDs), inline-edit applications' statuses, and one-click to open the job posting or login links (for the recruiting SaaS, ie., iCIMS, Ashby, etc.) in a new tab. There is also an Add Entry for new job applications.
-
+The UI has the following features:
+- paginated dashboard of job applications (sorted by descending App IDs),
+  - inline-edit applications' statuses
+  - inline-edit for job title, min and max compensation 
+  - inline-edit the job posting or login links (for the recruiting SaaS, ie., iCIMS, Ashby, etc.)
+  - open links in a new tab (job links, resume links)
+- Add entry for new job applications
+- Delete entry for job applications
+- Resume version tracking (open in new tab from dashboard).
+  
 The initial page has a very small list of Dad jokes, some of which are related to persistence, interviewing, or tech. While not central to the functionality of this app, it serves as a way to add some humor and humanity.
 
 ```
@@ -20,7 +30,10 @@ The initial page has a very small list of Dad jokes, some of which are related t
 _Maven not required - this repo includes the Maven wrapper (`./mvnw`), which downloads the correct Maven version automatically._
 
 ### Database
-This app is initially configured to use an H2 file, which will be created in a /data directory within the repo - you can change this in the `applications-*.properties` > `spring.datasource.url`. 
+This app is initially configured to use an H2 file, which will be created in a `/data` directory within the repo - you can change this in the `applications-*.properties` > `spring.datasource.url`. 
+
+### Storage
+This app is also initially configured to use `./data/resumes` (within same `/data` directory as DB) to store a copy of the resume linked to each application. 
 
 ### How to run the package locally
 #### Option 1: Running it as a packaged app:
