@@ -146,7 +146,6 @@ export default function Dashboard() {
       button: true,
       cell: (row) => (
       <div>
-        <button type="button" onClick={() => handleEdit(row.applicationId)} className="icon-button"><FaEdit /></button>
         <button type="button" onClick={() => handleDelete(row.applicationId)} className="icon-button"><FaTrash /></button>
       </div>
 
