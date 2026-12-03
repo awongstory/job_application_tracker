@@ -81,16 +81,32 @@ export default function Dashboard() {
       center: true,
       cell: (row) => <StatusBadge statusId={ row.statusId} />,
       onCellEdit: (row, value, column) => handleCellEdit(row, value, column),
+      minWidth: "150px",
     },
     { name: 'YOE', selector: row => row.yearsOfExperience, center: true },
-    { id: 'payRange', name: 'Pay Range',
-      selector: row => row.payRange,
-      format: row => row.payRange ? `$${row.payRange}k` : '',
+    {
+      id: 'minPay',
+      name: 'Minimum Comp',
+      selector: row => row.minPay,
+      format: row => row.minPay? `$${row.minPay}k` : '',
       center: true,
       editable: true,
       onCellEdit: (row, value, column) => handleCellEdit(row, value, column)
     },
-    { name: 'Method', selector: row => row.method, center: true, minWidth: '90px' },
+    {
+      id: 'maxPay',
+      name: 'Maximum Comp',
+      selector: row => row.maxPay,
+      format: row => row.maxPay? `$${row.maxPay}k` : '',
+      center: true,
+      editable: true,
+      onCellEdit: (row, value, column) => handleCellEdit(row, value, column)
+    },
+    { name: 'Method',
+      selector: row => row.method,
+      center: true,
+      minWidth: '90px'
+    },
     { id: 'postingLink',
       name: 'Posting Link',
       selector: row => row.postingLink,
@@ -101,7 +117,8 @@ export default function Dashboard() {
       cell: (row) => row.postingLink ?
         <a href={row.postingLink} target="_blank" className="dashboard-link">
           link
-        </a> : null },
+        </a> : null
+    },
     { name: 'Login link',
       selector: row => row.loginLink,
       center: true,
@@ -111,7 +128,19 @@ export default function Dashboard() {
       cell: (row) => row.loginLink ?
         <a href={row.loginLink} target="_blank" className="dashboard-link">
           link
-        </a> : null },
+        </a> : null
+    },
+    { name: 'Resume',
+      center: true,
+      selector: row => row.resume?.fileName,
+      cell: (row) => row.resume ?
+        <a href={`/api/applications/resumes/${row.resume.resumeId}/file`}
+           target="_blank"
+           rel="noopener noreferrer"
+           className="dashboard-link">
+          {row.resume.fileName}
+        </a> : null
+    },
     { name: 'Actions',
       center: true,
       button: true,
@@ -130,18 +159,18 @@ export default function Dashboard() {
   return (
     <div>
       <div className="header-box">Applications Dashboard</div>
-      <SearchPanel filters={filters} onChange={setFilters} />
-      <DataTable columns={columns}
-                 data={filteredApplications}
-                 expandableRows
-                 expandableRowsComponent={ApplicationExpandedRow}
-                 pagination
-                 paginationPerPage={10}
-                 progressPending={loading}
-                 defaultSortFieldId="applicationId"
-                 defaultSortAsc={false}
-                 columnSeparator
-                 />
+        <SearchPanel filters={filters} onChange={setFilters} />
+        <DataTable columns={columns}
+                   data={filteredApplications}
+                   expandableRows
+                   expandableRowsComponent={ApplicationExpandedRow}
+                   pagination
+                   paginationPerPage={10}
+                   progressPending={loading}
+                   defaultSortFieldId="applicationId"
+                   defaultSortAsc={false}
+                   columnSeparator
+                   />
     </div>
   );
 

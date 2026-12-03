@@ -11,6 +11,8 @@ interface AddNewApplicationProps {
 
 export function AddNewApplication() {
 	const [form, setForm] = useState<Application>(createNewApplication());
+	const [resumeFile, setResumeFile] = useState<File | null>(null);
+	const [resumeInputKey, setResumeInputKey] = useState(0);
 	const [submitting, setSubmitting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [success, setSuccess] = useState(false);
@@ -32,9 +34,11 @@ export function AddNewApplication() {
 		setSubmitting(true);
 		setError(null);
 		try {
-			await appService.saveApplication(form);
+			await appService.saveApplication(form, resumeFile);
 			setSuccess(true);
 			setForm(createNewApplication());
+			setResumeFile(null);
+			setResumeInputKey((key) => key + 1);
 		} catch (error) {
 			setError(error instanceof Error ? error.message : 'Failed to save application');
 		} finally {
@@ -100,11 +104,20 @@ export function AddNewApplication() {
 				</div>
 
 				<div className="row-grid">
-					<label>Pay Range</label>
+					<label>Minimum Comp</label>
 					<input
-						value={form.payRange}
-						onChange={(e) => handleChange('payRange', e.target.value)}
-						placeholder="e.g. 90-110"
+						value={form.minPay}
+						onChange={(e) => handleChange('minPay', e.target.value)}
+						placeholder="e.g. 100"
+					/>
+				</div>
+
+				<div className="row-grid">
+					<label>Maximum Comp</label>
+					<input
+						value={form.maxPay}
+						onChange={(e) => handleChange('maxPay', e.target.value)}
+						placeholder="e.g. 300"
 					/>
 				</div>
 
@@ -137,6 +150,16 @@ export function AddNewApplication() {
 						type="url"
 						value={form.loginLink}
 						onChange={(e) => handleChange('loginLink', e.target.value)}
+					/>
+				</div>
+
+				<div className="row-grid">
+					<label>Resume</label>
+					<input
+						key={resumeInputKey}
+						type="file"
+						accept="application/pdf,.pdf"
+						onChange={(e) => setResumeFile(e.target.files?.[0] ?? null)}
 					/>
 				</div>
 

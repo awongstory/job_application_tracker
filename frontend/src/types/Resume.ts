@@ -1,14 +1,15 @@
 export interface Resume {
 	resumeId: number;
-
+	label: string;
 	fileName: string;
-	filePath: string;
+	storedPath: string;
 }
 
-export function createNewResumeFile(): ResumeFile {
+export function createNewResume(): Resume {
 	return {
-		resumeFileId: undefined,
+		resumeId: 0,
+		label: '',
 		fileName: '',
-		filePath: ''
+		storedPath: ''
 	}
 }
