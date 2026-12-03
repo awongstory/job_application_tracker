@@ -1,7 +1,7 @@
 package com.awongstory.job_application_tracker.dto;
 
-import lombok.Data;
 import java.time.LocalDate;
+import lombok.Data;
 
 @Data
 public class ApplicationDto {
@@ -12,9 +12,11 @@ public class ApplicationDto {
     private String method;
     private String jobTitle;
     private Integer yearsOfExperience;
-    private String payRange;
+    private Float minPay;
+    private Float maxPay;
     private int statusId;
     private String postingLink;
     private String loginLink;
     private NoteDto note;
+    private ResumeDto resume;
 }

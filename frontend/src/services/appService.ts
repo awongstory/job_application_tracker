@@ -17,8 +17,13 @@ export const appService = {
     return data;
   },
 
-  saveApplication: async (appPayload): Promise<Application> => {
-    const { data } = await apiClient.post(`/applications`, appPayload);
+  saveApplication: async (appPayload: Application, resumeFile?: File | null): Promise<Application> => {
+    const formData = new FormData();
+    formData.append('applicationDto', new Blob([JSON.stringify(appPayload)], { type: 'application/json' }));
+    if (resumeFile) {
+      formData.append('resumeFile', resumeFile);
+    }
+    const { data } = await apiClient.post(`/applications`, formData);
     return data;
   },
 

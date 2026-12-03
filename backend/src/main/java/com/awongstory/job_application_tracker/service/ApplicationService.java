@@ -2,12 +2,14 @@ package com.awongstory.job_application_tracker.service;
 
 import com.awongstory.job_application_tracker.converter.Converter;
 import com.awongstory.job_application_tracker.dto.ApplicationDto;
+import com.awongstory.job_application_tracker.dto.ResumeDto;
 import com.awongstory.job_application_tracker.entity.Application;
 import com.awongstory.job_application_tracker.repository.ApplicationRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @Slf4j
@@ -15,6 +17,7 @@ import org.springframework.stereotype.Service;
 public class ApplicationService {
 
     private final ApplicationRepository applicationRepository;
+    private final ResumeService resumeService;
     private final Converter converter;
 
     public List<ApplicationDto> getAllApplications() {
@@ -39,8 +42,12 @@ public class ApplicationService {
             .toList();
     }
 
-    public ApplicationDto saveApplication(ApplicationDto applicationDto) {
+    public ApplicationDto saveApplication(ApplicationDto applicationDto, MultipartFile resumeFile) {
         log.debug("ApplicationService.saveApplication()");
+        if (resumeFile != null) {
+            ResumeDto resumeDto = resumeService.resolve(resumeFile);
+            applicationDto.setResume(resumeDto);
+        }
         Application application = applicationRepository.save(converter.toEntity(applicationDto));
         return converter.toDto(application);
     }

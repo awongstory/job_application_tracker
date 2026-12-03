@@ -1,4 +1,5 @@
-import { type Note, createNewNote } from '../types/Note';
+import { type Note } from '../types/Note';
+import { type Resume } from '../types/Resume';
 
 export interface Application {
 	applicationId: number;
@@ -7,11 +8,13 @@ export interface Application {
 	method: string;
 	jobTitle: string;
 	yearsOfExperience: number | null;
-	payRange: string | null;
+	minPay: number | null;
+	maxPay: number | null;
 	statusId: number;
 	postingLink: string;
 	loginLink: string;
 	note: Note | null;
+	resume: Resume | null;
 }
 
 export function createNewApplication(): Application {
@@ -22,10 +25,12 @@ export function createNewApplication(): Application {
 		method: '',
 		jobTitle: '',
 		yearsOfExperience: undefined,
-		payRange: '',
+		minPay: undefined,
+		maxPay: undefined,
 		statusId: 1, // defaults to APPLIED
 		postingLink: '',
 		loginLink: '',
 		note: null,
+		resume: null
 	};
 }
