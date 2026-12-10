@@ -1,33 +1,25 @@
 import { NavLink } from 'react-router-dom';
-import { FaHouse, FaSquarePlus, FaBars, FaTableColumns } from 'react-icons/fa6';
-
-import './Navbar.css';
-
-const homeLink = { to: "/", icon: FaHouse, label: "Home" };
-
-const groupedLinks = [
-  { to: "/dashboard", icon: FaTableColumns, label: "Dashboard" },
-  { to: "/add-entry", icon: FaSquarePlus, label: "Add Entry" },
-];
-
-function IconLink({ to, icon: Icon, label }) {
-  return (
-    <NavLink to={to} aria-label={label} title={label} className="navbar-link">
-      <Icon />
-    </NavLink>
-  )
-}
+import { FaHouse, FaSquarePlus, FaTableColumns } from 'react-icons/fa6';
 
 export default function Navbar() {
   return (
-  <nav className="navbar">
-    <IconLink {...homeLink} />
-
-    <div className="nav-group">
-      {groupedLinks.map((link) => (
-        <IconLink key={link.to} {...link} />
-      ))}
-    </div>
-  </nav>
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+      <div className="container">
+        <NavLink to="/" className="navbar-brand d-flex align-items-center">
+          <FaHouse className="me-2" />
+          Job Tracker
+        </NavLink>
+        <div className="navbar-nav ms-auto">
+          <NavLink to="/dashboard" className="nav-link d-flex align-items-center">
+            <FaTableColumns className="me-2" />
+            Dashboard
+          </NavLink>
+          <NavLink to="/add-entry" className="nav-link d-flex align-items-center">
+            <FaSquarePlus className="me-2" />
+            Add Entry
+          </NavLink>
+        </div>
+      </div>
+    </nav>
   );
-};
+}

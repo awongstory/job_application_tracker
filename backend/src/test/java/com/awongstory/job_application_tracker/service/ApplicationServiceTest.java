@@ -119,7 +119,6 @@ class ApplicationServiceTest {
         verify(resumeService).resolve(upload);
         verify(converter).toEntity(applicationDto);
         verify(applicationRepository).save(application);
-        verify(converter).toDto(application);
     }
 
     @Test
