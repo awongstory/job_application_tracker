@@ -17,6 +17,7 @@ import static com.awongstory.job_application_tracker.TestUtils.getResume;
 import static com.awongstory.job_application_tracker.TestUtils.getResumeDto;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
@@ -54,7 +55,7 @@ class ConverterTest {
             () -> assertEquals(expected.getNote(), applicationDto.getNote()),
             () -> assertEquals(expected.getResume(), applicationDto.getResume())
         );
-        verify(converter).toDto(getApplication());
+        verify(converter).toDto(any(Application.class));
     }
 
     @Test

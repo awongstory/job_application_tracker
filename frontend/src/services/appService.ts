@@ -2,7 +2,7 @@ import apiClient from './apiClient';
 import type { Application } from '../types/Application';
 
 export const appService = {
-  getApplications: async (): Promise<Application[]> => {
+  getAllApplications: async (): Promise<Application[]> => {
     const { data } = await apiClient.get("/applications");
     return data;
   },

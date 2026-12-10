@@ -1,12 +1,11 @@
 import { useEffect, useState, useMemo } from 'react';
 import { appService } from '../services/appService.ts';
-import DataTable, { type TableColumn, type ExpanderComponentProps } from 'react-data-table-component';
+import DataTable, { type TableColumn } from 'react-data-table-component';
 import { STATUS_OPTIONS } from '../types/Status.js';
 import { StatusBadge } from './StatusBadge';
-import { FaTrash, FaEdit } from 'react-icons/fa';
+import { FaTrash } from 'react-icons/fa';
 import type { Application } from '../types/Application.js';
 import { ApplicationExpandedRow } from './ApplicationExpandedRow';
-import type { Note } from '../types/Note.js';
 import SearchPanel from './SearchPanel';
 import './Dashboard.css';
 
@@ -15,17 +14,23 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [filters, setFilters] = useState({ text: "", statusId: "" });
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
-    appService.getApplications()
+    appService.getAllApplications()
         .then(setApplications)
         .catch((error) => setError(error.message))
       .finally(() => setLoading(false));
   }, []);
 
   const handleDelete = async (applicationId: number) => {
-    await appService.deleteApplication(applicationId);
-    setApplications((prev) => prev.filter((a) => a.applicationId !== applicationId));
+    try {
+      await appService.deleteApplication(applicationId);
+      setApplications((prev) => prev.filter((a) => a.applicationId !== applicationId));
+      setRefreshKey((prev) => prev + 1);
+    } catch (err) {
+      console.error('Failed to delete application', err);
+    }
   };
 
   const handleCellEdit = async (row: Application,
@@ -47,7 +52,9 @@ export default function Dashboard() {
     const text = filters.text.trim().toLowerCase();
     return applications.filter((application) => {
       const matchesText =
-        !text || application.companyName.toLowerCase().includes(text); // add other fields as needed
+        !text
+        || application.companyName.toLowerCase().includes(text)
+        || application.jobTitle.toLowerCase().includes(text);
       const matchesStatus =
         filters.statusId === "" || application.statusId === Number(filters.statusId);
 
@@ -86,7 +93,7 @@ export default function Dashboard() {
     { name: 'YOE', selector: row => row.yearsOfExperience, center: true },
     {
       id: 'minPay',
-      name: 'Minimum Comp',
+      name: 'Min Comp',
       selector: row => row.minPay,
       format: row => row.minPay? `$${row.minPay}k` : '',
       center: true,
@@ -95,7 +102,7 @@ export default function Dashboard() {
     },
     {
       id: 'maxPay',
-      name: 'Maximum Comp',
+      name: 'Max Comp',
       selector: row => row.maxPay,
       format: row => row.maxPay? `$${row.maxPay}k` : '',
       center: true,
@@ -108,7 +115,7 @@ export default function Dashboard() {
       minWidth: '90px'
     },
     { id: 'postingLink',
-      name: 'Posting Link',
+      name: 'Link',
       selector: row => row.postingLink,
       center: true,
       minWidth: '90px',
@@ -119,7 +126,7 @@ export default function Dashboard() {
           link
         </a> : null
     },
-    { name: 'Login link',
+    { name: 'Login',
       selector: row => row.loginLink,
       center: true,
       minWidth: '90px',
@@ -145,32 +152,40 @@ export default function Dashboard() {
       center: true,
       button: true,
       cell: (row) => (
-      <div>
-        <button type="button" onClick={() => handleDelete(row.applicationId)} className="icon-button"><FaTrash /></button>
+      <div className="action-buttons">
+        <button type="button" onClick={() => handleDelete(row.applicationId)} className="icon-button text-danger">
+          <FaTrash />
+        </button>
       </div>
-
       ) }
   ], []);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>error: {error.message}</p>;
+  if (loading) return <div className="text-center mt-5"><div className="spinner-border text-primary" role="status"></div><p>Loading data...</p></div>;
+  if (error) return <div className="alert alert-danger m-5">{error}</div>;
 
   return (
-    <div>
-      <div className="header-box">Applications Dashboard</div>
+    <div className="card shadow-sm">
+      <div className="card-header bg-white py-3">
+        <h5 className="mb-0 text-primary">Applications Dashboard</h5>
+      </div>
+      <div className="card-body">
         <SearchPanel filters={filters} onChange={setFilters} />
-        <DataTable columns={columns}
-                   data={filteredApplications}
-                   expandableRows
-                   expandableRowsComponent={ApplicationExpandedRow}
-                   pagination
-                   paginationPerPage={10}
-                   progressPending={loading}
-                   defaultSortFieldId="applicationId"
-                   defaultSortAsc={false}
-                   columnSeparator
-                   />
+        <div className="table-responsive">
+          <DataTable
+            key={refreshKey}
+            columns={columns}
+            data={filteredApplications}
+            expandableRows
+            expandableRowsComponent={ApplicationExpandedRow}
+            pagination
+            paginationPerPage={10}
+            progressPending={loading}
+            defaultSortFieldId="applicationId"
+            defaultSortAsc={false}
+            columnSeparator
+            ></DataTable>
+        </div>
+      </div>
     </div>
   );
-
 };

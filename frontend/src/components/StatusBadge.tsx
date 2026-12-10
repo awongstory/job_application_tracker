@@ -5,12 +5,13 @@ export function StatusBadge({ statusId }) {
 	return (
 		<span style={{
 			backgroundColor: color,
-			textAlign: 'center',
 			color: '#ffffff',
-			padding: '2px 8px',
-			borderRadius: '9999px',
+			padding: '4px 10px',
+			borderRadius: '20px',
 			fontSize: '0.75rem',
-	}}>
+			fontWeight: 'bold',
+			display: 'inline-block',
+		}}>
 	{label}
 	</span>
 );

@@ -34,7 +34,7 @@ export function ApplicationExpandedRow({ data }: ExpandedRowProps<Application>) 
 				<label>Notes:</label>
 				<textarea
 					value={noteText}
-					rows={3}
+					rows={noteText === '' ? 0 : 1}
 					readOnly={!isEditing}
 					onChange={(e) => setNoteText(e.target.value)}
 					className={isEditing ? "editing" : "note-area"}

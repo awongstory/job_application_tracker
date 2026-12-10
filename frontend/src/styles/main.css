@@ -1,0 +1,64 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+	--bs-primary: #687c9b;
+	--bs-primary-rgb: 104, 124, 155;
+	--bs-primary-text-emphasis: #2c1a4d;
+	--bs-primary-bg-subtle: #e2d9f3;
+	--bs-primary-border-subtle: #c5b3e6;
+}
+
+.btn-primary {
+	--bs-btn-bg: #687c9b;
+	--bs-btn-border-color: #687c9b;
+	--bs-btn-hover-bg: #687c9b;
+	--bs-btn-hover-border-color: #687c9b;
+	--bs-btn-active-bg: #687c9b;
+	--bs-btn-active-border-color: #687c9b;
+	--bs-btn-disabled-bg: #6f42c1;
+	--bs-btn-disabled-border-color: #687c9b;
+}
+
+.btn-outline-primary {
+	--bs-btn-color: #687c9b;
+	--bs-btn-border-color: #687c9b;
+	--bs-btn-hover-bg: #687c9b;
+	--bs-btn-hover-border-color: #687c9b;
+	--bs-btn-active-bg: #687c9b;
+	--bs-btn-active-border-color: #687c9b;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html, body {
+	height: 100%;
+	margin: 0;
+}
+
+body {
+	background-color: #f8f9fa;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	min-height: 100vh;
+}
+
+.wrapper {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.main-content {
+	flex: 1;
+	padding: 2rem 0;
+}
+
+.header-box {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	font-size: 22px;
+	height: 56px;
+}
